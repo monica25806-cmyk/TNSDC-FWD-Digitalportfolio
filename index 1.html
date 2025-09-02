@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* Particle background */
+    #particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -150px;
+      background: rgba(0, 230, 230, 0.5);
+      border-radius: 50%;
+      animation: rise 15s infinite ease-in;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(0,0,0,0.7);
+      padding: 15px 0;
+      text-align: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #00e6e6;
+      transition: width 0.3s;
+    }
+
+    nav a:hover { color: #00e6e6; }
+    nav a:hover::after { width: 100%; }
+
+    header {
+      height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      animation: fadeDown 2s ease;
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.3rem;
+      color: #00e6e6;
+      min-height: 30px;
+    }
+
+    section {
+      padding: 100px 10%;
+      min-height: 100vh;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      width: 80px;
+      height: 3px;
+      background: #00e6e6;
+      display: block;
+      margin: 10px auto;
+      border-radius: 2px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { background: #00e6e6; }
+      to { background: #fff; }
+    }
+
+    .projects, .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.5s, background 0.5s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-15px) scale(1.05);
+      background: rgba(0,230,230,0.25);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,230,230,0.3), transparent 70%);
+      transform: rotate(25deg);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    form input, form textarea {
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    form input:focus, form textarea:focus {
+      box-shadow: 0 0 8px #00e6e6;
+    }
+
+    form button {
+      padding: 12px;
+      background: #00e6e6;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    form button:hover {
+      background: #00cccc;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.8);
+    }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating bubbles background -->
+  <div id="particles"></div>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <header>
+    <h1>Hello, I'm <span style="color:#00e6e6;">Monica </span></h1>
+    <p id="typing"></p>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center; max-width:700px; margin:auto;">
+      I am a passionate developer who loves building beautiful and functional websites.
+      I enjoy coding, designing, and learning new technologies.
+    </p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="card">🌐 Portfolio Website</div>
+      <div class="card">📱 Mobile App Design</div>
+      <div class="card">🛒 E-commerce Platform</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="card">HTML</div>
+      <div class="card">CSS</div>
+      <div class="card">JavaScript</div>
+      <div class="card">React</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit" onclick="sendMessage()">Send</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Your Name. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Typewriter Effect
+    const texts = ["Web Developer", "UI/UX Designer", "JavaScript Enthusiast", "Problem Solver"];
+    let count = 0, index = 0, currentText = "", letter = "";
+    (function type(){
+      if(count === texts.length) count = 0;
+      currentText = texts[count];
+      letter = currentText.slice(0, ++index);
+      document.getElementById("typing").textContent = letter;
+      if(letter.length === currentText.length){
+        count++;
+        index = 0;
+        setTimeout(type, 1000);
+      } else {
+        setTimeout(type, 150);
+      }
+    })();
+
+    // Scroll reveal animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 250;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) {
+          sec.classList.add("show");
+        }
+      });
+    });
+
+    // Fake send message
+    function sendMessage() {
+      alert("✅ Thank you! Your message has been sent.");
+    }
+
+    // Create floating bubbles
+    const particles = document.getElementById("particles");
+    for(let i=0; i<30; i++){
+      let bubble = document.createElement("div");
+      let size = Math.random()*40+10;
+      bubble.classList.add("bubble");
+      bubble.style.width = size+"px";
+      bubble.style.height = size+"px";
+      bubble.style.left = Math.random()*100+"%";
+      bubble.style.animationDuration = (Math.random()*10+5)+"s";
+      particles.appendChild(bubble);
+    }
+  </script>
+</body>
+</html>
